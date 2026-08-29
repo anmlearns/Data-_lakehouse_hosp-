@@ -1,0 +1,625 @@
+{
+  "datasets": [
+    {
+      "name": "gold_summary",
+      "displayName": "Gold Summary Metrics",
+      "queryLines": [
+        "SELECT\n",
+        "  total_patients,\n",
+        "  total_revenue,\n",
+        "  total_cost,\n",
+        "  avg_revenue_per_patient,\n",
+        "  avg_cost_per_patient,\n",
+        "  total_appointments,\n",
+        "  total_completed_appointments,\n",
+        "  overall_patient_success_rate\n",
+        "FROM\n",
+        "  hospital_catalog.gold.gold_summary_metrics"
+      ]
+    },
+    {
+      "name": "gold_patients",
+      "displayName": "Gold Patient Metrics",
+      "queryLines": [
+        "SELECT\n",
+        "  patient_id,\n",
+        "  full_name,\n",
+        "  gender,\n",
+        "  revenue_per_patient,\n",
+        "  cost_per_patient,\n",
+        "  total_appointments,\n",
+        "  completed_appointments,\n",
+        "  patient_success_rate\n",
+        "FROM\n",
+        "  hospital_catalog.gold.gold_patient_metrics\n",
+        "ORDER BY\n",
+        "  revenue_per_patient DESC"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "0a2b949f",
+      "displayName": "Executive Summary",
+      "layout": [
+        {
+          "widget": {
+            "name": "counter_rpp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_summary",
+                  "fields": [
+                    {
+                      "name": "sum(avg_revenue_per_patient)",
+                      "expression": "SUM(`avg_revenue_per_patient`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Avg Revenue Per Patient (RPP)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_revenue_per_patient)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_cpp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_summary",
+                  "fields": [
+                    {
+                      "name": "sum(avg_cost_per_patient)",
+                      "expression": "SUM(`avg_cost_per_patient`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Avg Cost Per Patient (CPP)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(avg_cost_per_patient)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_psr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_summary",
+                  "fields": [
+                    {
+                      "name": "sum(overall_patient_success_rate)",
+                      "expression": "SUM(`overall_patient_success_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Overall Patient Success Rate (PSR)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(overall_patient_success_rate)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_revenue_by_patient",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_patients",
+                  "fields": [
+                    {
+                      "name": "patient_id",
+                      "expression": "`patient_id`"
+                    },
+                    {
+                      "name": "sum(revenue_per_patient)",
+                      "expression": "SUM(`revenue_per_patient`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Revenue Per Patient",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(revenue_per_patient)",
+                  "displayName": "Revenue Per Patient",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "table_summary",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_summary",
+                  "fields": [
+                    {
+                      "name": "total_patients",
+                      "expression": "`total_patients`"
+                    },
+                    {
+                      "name": "total_revenue",
+                      "expression": "`total_revenue`"
+                    },
+                    {
+                      "name": "total_cost",
+                      "expression": "`total_cost`"
+                    },
+                    {
+                      "name": "avg_revenue_per_patient",
+                      "expression": "`avg_revenue_per_patient`"
+                    },
+                    {
+                      "name": "avg_cost_per_patient",
+                      "expression": "`avg_cost_per_patient`"
+                    },
+                    {
+                      "name": "total_appointments",
+                      "expression": "`total_appointments`"
+                    },
+                    {
+                      "name": "total_completed_appointments",
+                      "expression": "`total_completed_appointments`"
+                    },
+                    {
+                      "name": "overall_patient_success_rate",
+                      "expression": "`overall_patient_success_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Summary Metrics"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "total_patients"
+                  },
+                  {
+                    "fieldName": "total_revenue"
+                  },
+                  {
+                    "fieldName": "total_cost"
+                  },
+                  {
+                    "fieldName": "avg_revenue_per_patient"
+                  },
+                  {
+                    "fieldName": "avg_cost_per_patient"
+                  },
+                  {
+                    "fieldName": "total_appointments"
+                  },
+                  {
+                    "fieldName": "total_completed_appointments"
+                  },
+                  {
+                    "fieldName": "overall_patient_success_rate"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 5,
+            "width": 4,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "header_text",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Executive Summary\n",
+                "\n",
+                "Aggregate KPIs and revenue overview from the gold layer. Metrics: RPP (Revenue Per Patient), CPP (Cost Per Patient), PSR (Patient Success Rate)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "patient_analysis",
+      "displayName": "Patient Analysis",
+      "layout": [
+        {
+          "widget": {
+            "name": "bar_rpp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_patients",
+                  "fields": [
+                    {
+                      "name": "patient_id",
+                      "expression": "`patient_id`"
+                    },
+                    {
+                      "name": "sum(revenue_per_patient)",
+                      "expression": "SUM(`revenue_per_patient`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Revenue Per Patient (RPP)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(revenue_per_patient)",
+                  "displayName": "Revenue Per Patient",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_psr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_patients",
+                  "fields": [
+                    {
+                      "name": "patient_id",
+                      "expression": "`patient_id`"
+                    },
+                    {
+                      "name": "sum(patient_success_rate)",
+                      "expression": "SUM(`patient_success_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Patient Success Rate (PSR)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(patient_success_rate)",
+                  "displayName": "Success Rate (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "patient_id",
+                  "displayName": "Patient",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "table_patients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "gold_patients",
+                  "fields": [
+                    {
+                      "name": "patient_id",
+                      "expression": "`patient_id`"
+                    },
+                    {
+                      "name": "full_name",
+                      "expression": "`full_name`"
+                    },
+                    {
+                      "name": "gender",
+                      "expression": "`gender`"
+                    },
+                    {
+                      "name": "revenue_per_patient",
+                      "expression": "`revenue_per_patient`"
+                    },
+                    {
+                      "name": "cost_per_patient",
+                      "expression": "`cost_per_patient`"
+                    },
+                    {
+                      "name": "total_appointments",
+                      "expression": "`total_appointments`"
+                    },
+                    {
+                      "name": "completed_appointments",
+                      "expression": "`completed_appointments`"
+                    },
+                    {
+                      "name": "patient_success_rate",
+                      "expression": "`patient_success_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Patient Metrics Detail"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "patient_id"
+                  },
+                  {
+                    "fieldName": "full_name"
+                  },
+                  {
+                    "fieldName": "gender"
+                  },
+                  {
+                    "fieldName": "revenue_per_patient"
+                  },
+                  {
+                    "fieldName": "cost_per_patient"
+                  },
+                  {
+                    "fieldName": "total_appointments"
+                  },
+                  {
+                    "fieldName": "completed_appointments"
+                  },
+                  {
+                    "fieldName": "patient_success_rate"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "header_text",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Patient-Level Analysis\n",
+                "\n",
+                "Per-patient breakdown of RPP, CPP, and PSR metrics. Each bar represents one patient identified by their Patient ID."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
